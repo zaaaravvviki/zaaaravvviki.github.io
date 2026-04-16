@@ -3,76 +3,222 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Рената — Косметолог</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>Рената — Премиальная косметология</title>
+  
+  <!-- Шрифты и иконки -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
   <style>
+    :root {
+      --bg-color: #fdfaf7; /* Мягкий кремовый */
+      --text-dark: #2c2c2c;
+      --text-light: #757575;
+      --accent: #c5a381; /* Золотисто-бежевый */
+      --white: #ffffff;
+      --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: 'Inter', sans-serif;
-      background: #0f0f0f;
-      color: #fff;
+      background: var(--bg-color);
+      color: var(--text-dark);
+      line-height: 1.6;
     }
+
+    /* Header / Hero Section */
     header {
-      padding: 80px 20px;
+      position: relative;
+      padding: 120px 20px;
       text-align: center;
-      background: linear-gradient(180deg, #0f0f0f, #1c1c1c);
+      background: linear-gradient(rgba(253, 250, 247, 0.7), rgba(253, 250, 247, 0.7)), 
+                  url('https://images.unsplash.com/photo-1570172619384-332467448377?auto=format&fit=crop&q=80&w=1920') center/cover;
+      overflow: hidden;
     }
+
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 48px;
+      font-size: clamp(40px, 8vw, 72px);
       margin: 0;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: var(--text-dark);
     }
-    p.subtitle {
-      color: #bbb;
-      margin-top: 10px;
-      font-size: 18px;
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--accent);
+      margin-top: 15px;
+      letter-spacing: 1px;
     }
+
     .btn {
       display: inline-block;
-      margin-top: 30px;
-      padding: 14px 28px;
-      background: gold;
-      color: black;
+      margin-template: 30px;
+      margin-top: 40px;
+      padding: 16px 40px;
+      background: var(--text-dark);
+      color: var(--white);
       text-decoration: none;
-      border-radius: 30px;
-      font-weight: 500;
-      transition: 0.3s;
+      border-radius: 0; /* Квадратные кнопки выглядят более премиально */
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: var(--transition);
+      border: 1px solid var(--text-dark);
     }
+
     .btn:hover {
-      background: #d4af37;
+      background: transparent;
+      color: var(--text-dark);
+      transform: translateY(-3px);
     }
+
+    /* Sections */
     section {
-      padding: 60px 20px;
-      max-width: 1000px;
+      padding: 100px 20px;
+      max-width: 1100px;
       margin: auto;
     }
+
     h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 32px;
-      margin-bottom: 20px;
+      font-template: 'Playfair Display', serif;
+      font-size: 36px;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      padding-bottom: 15px;
     }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* Services Grid */
     .services {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
     }
+
     .card {
-      background: #1c1c1c;
-      padding: 25px;
-      border-radius: 16px;
-      border: 1px solid #333;
+      background: var(--white);
+      padding: 40px 30px;
+      border-radius: 4px;
+      text-align: center;
+      transition: var(--transition);
+      border: 1px solid rgba(197, 163, 129, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+      border-color: var(--accent);
+    }
+
+    .card i {
+      font-size: 30px;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
     .card h3 {
-      margin-top: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      margin-bottom: 15px;
     }
+
+    .card p {
+      color: var(--text-light);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* About Section */
+    .about-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-image {
+      width: 100%;
+      height: 450px;
+      background: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=800') center/cover;
+      border-radius: 4px;
+      box-shadow: 20px 20px 0px var(--accent);
+    }
+
+    .about-text p {
+      font-size: 18px;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      padding: 40px 20px;
-      border-top: 1px solid #333;
+      padding: 80px 20px;
+      background: #f4f0eb;
+      border-top: 1px solid rgba(0,0,0,0.05);
     }
+
     .phone {
-      font-size: 20px;
-      margin-top: 10px;
+      font-size: 24px;
+      font-family: 'Playfair Display', serif;
+      margin: 20px 0;
+      color: var(--text-dark);
+    }
+
+    .footer-links {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      padding: 12px 25px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .about-image {
+        order: -1;
+        height: 300px;
+        box-shadow: none;
+      }
+      section { padding: 60px 20px; }
     }
   </style>
 </head>
@@ -80,40 +226,55 @@
 
 <header>
   <h1>Рената</h1>
-  <p class="subtitle">Премиальная косметология и уход за кожей</p>
-  <a href="https://wa.me/491234567890" class="btn">Записаться</a>
+  <p class="subtitle">Эстетика и наука здоровой кожи</p>
+  <a href="https://dikidi.net/454827" class="btn">Записаться на прием</a>
 </header>
 
-<section>
+<section id="services">
   <h2>Услуги</h2>
   <div class="services">
     <div class="card">
+      <i class="fa-solid fa-sparkles"></i>
       <h3>Чистка лица</h3>
-      <p>Глубокое очищение кожи с использованием профессиональной косметики.</p>
+      <p>Глубокое очищение и деликатное обновление вашей кожи с использованием премиальных составов.</p>
     </div>
     <div class="card">
+      <i class="fa-solid fa-droplet"></i>
       <h3>Биоревитализация</h3>
-      <p>Интенсивное увлажнение и омоложение кожи.</p>
+      <p>Интенсивная гидратация и мощный импульс для естественного омоложения.</p>
     </div>
     <div class="card">
-      <h3>Уходовые процедуры</h3>
-      <p>Индивидуальные программы для сияющей и здоровой кожи.</p>
+      <i class="fa-solid fa-leaf"></i>
+      <h3>Уход за кожей</h3>
+      <p>Персонализированные программы, подобранные специально под ваш тип кожи и потребности.</p>
     </div>
   </div>
 </section>
 
-<section>
-  <h2>Обо мне</h2>
-  <p>
-    Я — Рената, косметолог. Помогаю подчеркнуть естественную красоту,
-    улучшить состояние кожи и вернуть уверенность в себе.
-  </p>
+<section id="about">
+  <div class="about-container">
+    <div class="about-image"></div>
+    <div class="about-text">
+      <h2>О мастере</h2>
+      <p>
+        Я — Рената, сертифицированный косметолог. Моя миссия — не просто изменить кожу, а подчеркнуть вашу природную уникальность. 
+        <br><br>
+        В своей работе я сочетаю передовые медицинские технологии и бережный, деликатный подход, чтобы вы чувствовали уверенность и сияние каждый день.
+      </p>
+    </div>
+  </div>
 </section>
 
 <footer>
-  <p>Связаться со мной:</p>
-  <div class="phone">📞 +49 123 4567890</div>
-  <a href="https://wa.me/491234567890" class="btn">Написать в WhatsApp</a>
+  <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--accent);">Контактная информация</p>
+  <div class="phone"><i class="fa-solid fa-phone" style="font-size: 18px; margin-right: 10px;"></i> +7 917 408-85-04</div>
+  
+  <div class="footer-links">
+    <a href="https://vk.com/id205905606" class="btn-outline">Написать в VK</a>
+    <a href="https://dikidi.net/454827" class="btn-outline">Онлайн запись</a>
+  </div>
+  
+  <p style="margin-top: 50px; font-size: 12px; color: #aaa;">&copy; 2023 Рената. Все права защищены.</p>
 </footer>
 
 </body>
